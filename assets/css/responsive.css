@@ -1,0 +1,311 @@
+/* ============================================================
+   responsive.css — Version complète et corrigée
+   KreditProfi Deutschland — Mobile First 320px → 1600px
+   ============================================================ */
+
+/* ══ TABLETTE LARGE max 1200px ══════════════════════════════ */
+@media (max-width: 1200px) {
+  :root { --container-max: 100%; }
+  .grid-5 { grid-template-columns: repeat(3, 1fr) !important; }
+  .grid-6 { grid-template-columns: repeat(3, 1fr) !important; }
+  .loans-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+
+/* ══ TABLETTE max 1024px ════════════════════════════════════ */
+@media (max-width: 1024px) {
+  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem) !important; }
+  h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem) !important; }
+  h3 { font-size: clamp(1.2rem, 3vw, 1.6rem) !important; }
+
+  .nav-links { display: none !important; }
+  .menu-toggle { display: flex !important; }
+  .hide-mobile { display: none !important; }
+  .navbar { padding: 0 1rem !important; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 2rem !important; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .grid-5 { grid-template-columns: repeat(2, 1fr) !important; }
+  .grid-6 { grid-template-columns: repeat(2, 1fr) !important; }
+  .process-steps { grid-template-columns: repeat(2, 1fr) !important; }
+  .process-steps::before { display: none !important; }
+  .simulator-layout { grid-template-columns: 1fr !important; }
+  .simulator-results { position: static !important; }
+  .contact-layout { grid-template-columns: 1fr !important; }
+  .about-intro-grid { grid-template-columns: 1fr !important; }
+  .team-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .loans-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .advantages-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .mvv-grid { grid-template-columns: 1fr !important; }
+  .cert-grid { grid-template-columns: 1fr !important; }
+  .values-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .adm-sidebar { transform: translateX(-100%) !important; }
+  .adm-sidebar.open { transform: translateX(0) !important; }
+  .adm-main { margin-left: 0 !important; }
+  .stats-row { grid-template-columns: repeat(2, 1fr) !important; }
+  .client-inner { grid-template-columns: 1fr !important; }
+  .client-side { display: none !important; }
+  .login-page { grid-template-columns: 1fr !important; }
+  .login-left { display: none !important; }
+  .login-right { padding: 2rem 1.5rem !important; min-height: 100vh !important; }
+}
+
+/* ══ MOBILE TABLETTE max 768px ══════════════════════════════ */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+    --spacing-5xl: 4rem;
+    --spacing-4xl: 3rem;
+    --spacing-3xl: 2rem;
+    --spacing-2xl: 1.5rem;
+  }
+
+  body { overflow-x: hidden; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.2rem) !important; line-height: 1.2 !important; }
+  h2 { font-size: clamp(1.4rem, 4.5vw, 1.9rem) !important; }
+  h3 { font-size: clamp(1.1rem, 4vw, 1.4rem) !important; }
+
+  .container { padding: 0 1rem !important; }
+  .section { padding: 3rem 0 !important; }
+  .section-header { margin-bottom: 2rem !important; }
+  .section-header h2 { font-size: 1.6rem !important; }
+
+  /* Hero */
+  .hero-section {
+    min-height: auto !important;
+    padding: calc(var(--header-height) + 2rem) 0 3rem !important;
+    text-align: center !important;
+  }
+  .hero-content { max-width: 100% !important; padding-top: 0 !important; }
+  .hero-title { font-size: clamp(1.7rem, 6vw, 2.4rem) !important; }
+  .hero-cta { flex-direction: column !important; align-items: center !important; gap: 0.75rem !important; }
+  .hero-cta .btn { width: 100% !important; max-width: 320px !important; }
+  .hero-quick-stats { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 1rem !important; }
+  .hero-shape-1,.hero-shape-2,.hero-shape-3,.hero-shape-4 { display: none !important; }
+
+  /* Page banner */
+  .page-banner { padding: calc(var(--header-height) + 1.5rem) 0 2rem !important; text-align: center !important; }
+  .page-banner h1 { font-size: 1.8rem !important; }
+
+  /* Stats section */
+  .stats-section { padding: 2rem 0 !important; }
+  .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 0 !important; }
+  .stat-item { border-right: none !important; border-bottom: 1px solid var(--color-gray-200) !important; padding: 1.25rem 1rem !important; }
+  .stat-item:last-child { border-bottom: none !important; }
+  .stat-item .stat-number { font-size: 2rem !important; }
+
+  /* Grilles génériques */
+  .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr !important; }
+  .grid-6 { grid-template-columns: 1fr 1fr !important; }
+  .grid.grid-3 { grid-template-columns: 1fr !important; }
+
+  /* Index : prêts */
+  .loans-grid { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
+  .loan-card { padding: 1rem !important; }
+  .loan-card-icon { width: 52px !important; height: 52px !important; font-size: 1.5rem !important; }
+  .process-steps { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+  .advantages-grid { grid-template-columns: 1fr !important; }
+
+  /* CTA section */
+  .cta-section { padding: 3rem 0 !important; }
+  .cta-section h2 { font-size: 1.6rem !important; }
+
+  /* Leistungen */
+  .loan-nav { overflow-x: auto !important; flex-wrap: nowrap !important; padding-bottom: 4px !important; -webkit-overflow-scrolling: touch !important; }
+  .loan-nav-btn { flex-shrink: 0 !important; font-size: 0.8rem !important; padding: 8px 14px !important; }
+  .loan-detail-image { height: 200px !important; }
+  .loan-detail-body { padding: 1.25rem !important; }
+  .loan-detail-header { flex-direction: column !important; gap: 1rem !important; }
+  .loan-conditions { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
+  .loan-detail-columns { grid-template-columns: 1fr !important; }
+  .eligibility-list { grid-template-columns: 1fr !important; }
+  .loan-cta-bar { flex-direction: column !important; text-align: center !important; }
+  .loan-cta-bar .btn { width: 100% !important; }
+
+  /* Simulation */
+  .loan-type-selector { overflow-x: auto !important; flex-wrap: nowrap !important; padding-bottom: 4px !important; -webkit-overflow-scrolling: touch !important; }
+  .loan-type-btn { flex-shrink: 0 !important; min-width: 80px !important; padding: 10px 8px !important; }
+  .loan-type-btn .type-icon { font-size: 1.3rem !important; }
+  .loan-type-btn .type-label { font-size: 0.65rem !important; }
+  .results-mini-grid { grid-template-columns: 1fr 1fr !important; }
+  .result-card.highlight .result-value { font-size: 1.8rem !important; }
+
+  /* Über uns */
+  .about-intro-image img { height: 280px !important; }
+  .about-intro-image .floating-badge { right: 1rem !important; bottom: 1rem !important; }
+  .timeline::before { left: 20px !important; transform: none !important; }
+  .timeline-entry { grid-template-columns: 52px 1fr !important; margin-bottom: 1.5rem !important; }
+  .timeline-empty { display: none !important; }
+  /* Even entries: reset desktop reordering */
+  .timeline-entry:nth-child(even) .timeline-content:first-child { order: unset !important; }
+  .timeline-entry:nth-child(even) .timeline-dot-wrap { order: unset !important; }
+  /* Odd entries: dot first, content second */
+  .timeline-entry:nth-child(odd) .timeline-dot-wrap { order: 1 !important; }
+  .timeline-entry:nth-child(odd) .timeline-content  { order: 2 !important; }
+  .timeline-dot-wrap { justify-content: flex-start !important; }
+  .timeline-content { padding: 1rem !important; }
+  .team-grid { grid-template-columns: 1fr 1fr !important; }
+  .cert-grid { grid-template-columns: 1fr !important; }
+  .values-grid { grid-template-columns: 1fr !important; }
+
+  /* Kontakt */
+  .hours-grid { grid-template-columns: 1fr !important; }
+
+  /* Wizard beantragen */
+  .wizard-progress { gap: 0 !important; padding: 0 0.5rem !important; }
+  .wizard-step-label { display: none !important; }
+  .wizard-step-circle { width: 38px !important; height: 38px !important; font-size: 12px !important; }
+  .wizard-card-body { padding: 1.25rem !important; }
+  .wizard-card-header { padding: 1.25rem !important; }
+  .wizard-card-header h2 { font-size: 1.2rem !important; }
+  .wizard-nav { flex-direction: column !important; padding: 1rem 1.25rem !important; gap: 0.75rem !important; }
+  .wizard-nav .btn { width: 100% !important; }
+  .loan-type-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 0.5rem !important; }
+  .step1-summary-grid { grid-template-columns: 1fr 1fr !important; }
+  .confirmation-wrap { padding: 2rem 1rem !important; }
+  .dossier-number .number { font-size: 1.5rem !important; }
+
+  /* Mein Konto */
+  .client-main { padding: 1rem !important; }
+  .status-step-dot { width: 30px !important; height: 30px !important; font-size: 11px !important; }
+  .status-step-label { font-size: 9px !important; max-width: 55px !important; }
+
+  /* Admin */
+  .adm-content { padding: 1rem !important; }
+  .adm-topbar { padding: 0 1rem !important; }
+  .adm-page-title { font-size: 1rem !important; }
+  .adm-filters { flex-direction: column !important; }
+  .detail-grid { grid-template-columns: 1fr !important; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+  .footer-main { padding: 2.5rem 0 2rem !important; }
+  .footer-bottom-inner { flex-direction: column !important; text-align: center !important; gap: 0.75rem !important; }
+  .footer-legal-links { justify-content: center !important; }
+  .footer-certs { flex-wrap: wrap !important; gap: 0.5rem !important; }
+
+  /* Composants */
+  .form-row { grid-template-columns: 1fr !important; }
+  .toast-container { left: 1rem !important; right: 1rem !important; max-width: 100% !important; }
+  .modal-backdrop { padding: 0.75rem !important; align-items: flex-end !important; }
+  .modal { border-radius: 16px 16px 0 0 !important; max-height: 85vh !important; overflow-y: auto !important; }
+  img { max-width: 100% !important; }
+  canvas { max-width: 100% !important; }
+  .adm-table-wrap, .table-wrapper { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+
+  /* Override inline grid styles */
+  [style*="grid-template-columns: repeat(4, 1fr)"],
+  [style*="grid-template-columns:repeat(4,1fr)"] { grid-template-columns: 1fr 1fr !important; }
+  [style*="grid-template-columns: repeat(3, 1fr)"],
+  [style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns: 2fr 1fr"],
+  [style*="grid-template-columns:2fr 1fr"] { grid-template-columns: 1fr !important; }
+}
+
+/* ══ MOBILE max 480px ═══════════════════════════════════════ */
+@media (max-width: 480px) {
+  h1 { font-size: 1.7rem !important; }
+  h2 { font-size: 1.4rem !important; }
+  .container { padding: 0 0.875rem !important; }
+  .btn    { padding: 11px 20px !important; font-size: 0.875rem !important; }
+  .btn-lg { padding: 13px 28px !important; }
+
+  .team-grid { grid-template-columns: 1fr !important; }
+  .loans-grid { grid-template-columns: 1fr 1fr !important; gap: 0.5rem !important; }
+  .loan-card-desc { display: none !important; }
+  .loan-type-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .results-mini-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Inline grids 2 col → 1 sauf exceptions */
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+  /* Exceptions à garder en 2 colonnes */
+  .hero-quick-stats,
+  .stats-grid,
+  .loans-grid,
+  .results-mini-grid,
+  .step1-summary-grid,
+  .loan-type-grid { grid-template-columns: 1fr 1fr !important; }
+
+  .stats-row { grid-template-columns: 1fr 1fr !important; }
+  .footer-certs { flex-direction: column !important; }
+  .cert-badge { font-size: 0.65rem !important; padding: 5px 10px !important; }
+}
+
+/* ══ TRÈS PETIT MOBILE max 360px ════════════════════════════ */
+@media (max-width: 360px) {
+  .container { padding: 0 0.75rem !important; }
+  h1 { font-size: 1.5rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  .loans-grid { grid-template-columns: 1fr !important; }
+  .hero-quick-stats { grid-template-columns: 1fr 1fr !important; }
+  .stats-grid { grid-template-columns: 1fr !important; }
+  .loan-type-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .btn { padding: 10px 16px !important; }
+}
+
+/* ══ GRAND DESKTOP min 1400px ═══════════════════════════════ */
+@media (min-width: 1400px) {
+  :root { --container-max: 1320px; }
+}
+
+/* ══ RÉDUCTION ANIMATIONS ═══════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+  .float-animation, .float-animation-delayed, .btn-pulse,
+  .rotate-slow, .rotate-slow-reverse { animation: none !important; }
+}
+
+/* ══ IMPRESSION ═════════════════════════════════════════════ */
+@media print {
+  .site-header, .site-footer, .adm-sidebar, .client-side,
+  .btn, .toast-container { display: none !important; }
+  body { color: black; background: white; font-size: 12px; }
+  .container { max-width: 100%; padding: 0; }
+  .page-offset { padding-top: 0 !important; }
+}
+
+/* ══ UTILITAIRES ════════════════════════════════════════════ */
+.hide-mobile { display: block; }
+.show-mobile { display: none; }
+.hide-tablet { display: block; }
+.show-tablet { display: none; }
+
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: block !important; }
+  .center-mobile { text-align: center !important; }
+  .mx-auto-mobile { margin: 0 auto !important; }
+  .full-width-mobile { width: 100% !important; }
+  .divider { margin: 1rem auto !important; }
+  section, .hero-section, footer, .page-banner { overflow-x: hidden !important; }
+}
+
+@media (max-width: 1024px) {
+  .hide-tablet { display: none !important; }
+  .show-tablet { display: block !important; }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr !important; }
+}
+
+/* ══ MENU MOBILE ════════════════════════════════════════════ */
+.mobile-menu {
+  position: fixed !important;
+  inset: 0 !important;
+  top: var(--header-height) !important;
+  z-index: calc(var(--z-fixed) - 1) !important;
+  overflow-y: auto !important;
+}

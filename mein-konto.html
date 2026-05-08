@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mein Konto – KreditProfi Deutschland. Verwalten Sie Ihren Kreditantrag, laden Sie Dokumente hoch und verfolgen Sie den Status Ihres Dossiers.">
+  <title>Mein Konto – KreditProfi Deutschland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <style>
+    /* ── STYLES SPÉCIFIQUES ESPACE CLIENT ── */
+
+    /* Layout principal */
+    .client-page {
+      min-height: 100vh;
+      background: var(--color-bg-light);
+      padding-top: var(--header-height);
+    }
+
+    .client-inner {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - var(--header-height));
+    }
+
+    /* Sidebar client */
+    .client-side {
+      background: var(--color-white);
+      border-right: 1px solid var(--color-gray-200);
+      padding: var(--spacing-xl) 0;
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+    }
+
+    /* Profil mini dans la sidebar */
+    .client-profile-mini {
+      padding: var(--spacing-xl);
+      border-bottom: 1px solid var(--color-gray-200);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .client-avatar-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: var(--spacing-sm);
+      font-family: var(--font-heading);
+    }
+
+    .client-name-mini {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: var(--font-size-sm);
+      margin-bottom: 2px;
+    }
+
+    .client-email-mini {
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-500);
+    }
+
+    /* Liens sidebar */
+    .client-nav-link {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: 13px var(--spacing-xl);
+      color: var(--color-gray-600);
+      text-decoration: none;
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .client-nav-link:hover {
+      color: var(--color-primary);
+      background: var(--color-bg-light);
+    }
+
+    .client-nav-link.active {
+      color: var(--color-accent);
+      background: rgba(30,58,138,0.05);
+      border-left-color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .client-nav-icon { font-size: 1.1rem; min-width: 22px; text-align: center; }
+
+    /* Zone de contenu principale */
+    .client-main {
+      padding: var(--spacing-2xl);
+      overflow-y: auto;
+    }
+
+    /* Panneaux de contenu */
+    .client-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .client-panel.active { display: block; }
+
+    /* Carte de statut du dossier */
+    .dossier-status-card {
+      background: var(--color-white);
+      border-radius: var(--border-radius-2xl);
+      padding: var(--spacing-2xl);
+      box-shadow: var(--shadow-md);
+      margin-bottom: var(--spacing-xl);
+      border-left: 6px solid var(--color-gray-300);
+      transition: border-color var(--transition-base);
+    }
+
+    .dossier-status-card.status-pending  { border-left-color: #f59e0b; }
+    .dossier-status-card.status-review   { border-left-color: #3b82f6; }
+    .dossier-status-card.status-approved { border-left-color: #22c55e; }
+    .dossier-status-card.status-refused  { border-left-color: #ef4444; }
+
+    /* Timeline de statut */
+    .status-timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: var(--spacing-xl) 0;
+      padding: 0 var(--spacing-lg);
+    }
+
+    .status-timeline::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: var(--color-gray-200);
+      z-index: 0;
+    }
+
+    .status-timeline-fill {
+      position: absolute;
+      top: 18px;
+      left: 10%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+      z-index: 1;
+      transition: width 0.6s ease;
+    }
+
+    .status-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .status-step-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--color-gray-200);
+      border: 3px solid var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-base);
+    }
+
+    .status-step.done .status-step-dot {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .status-step.current .status-step-dot {
+      background: var(--color-accent);
+      color: white;
+      box-shadow: 0 0 0 6px rgba(30,58,138,0.15);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .status-step-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-gray-400);
+      text-align: center;
+      max-width: 70px;
+    }
+
+    .status-step.done .status-step-label,
+    .status-step.current .status-step-label {
+      color: var(--color-primary);
+    }
+
+    /* Zone d'upload documents */
+    .doc-upload-zone {
+      border: 2px dashed var(--color-gray-300);
+      border-radius: var(--border-radius-xl);
+      padding: var(--spacing-2xl);
+      text-align: center;
+      transition: all var(--transition-base);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .doc-upload-zone.dragover {
+      border-color: var(--color-accent);
+      background: rgba(30,58,138,0.03);
+    }
+
+    .doc-upload-zone.locked {
+      background: var(--color-bg-light);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .doc-upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .doc-upload-zone.locked input[type="file"] {
+      pointer-events: none;
+    }
+
+    /* Liste des documents uploadés */
+    .doc-list-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--border-radius-lg);
+      margin-bottom: var(--spacing-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .doc-list-item:hover { box-shadow: var(--shadow-sm); }
+
+    .doc-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: var(--border-radius-md);
+      background: rgba(30,58,138,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .doc-info { flex: 1; min-width: 0; }
+    .doc-name {
+      font-weight: 600;
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .doc-meta { font-size: var(--font-size-xs); color: var(--color-gray-500); }
+
+    /* Barre de progression upload */
+    .upload-progress-wrap {
+      display: none;
+      margin-top: var(--spacing-md);
+    }
+
+    .upload-progress-wrap.visible { display: block; }
+
+    /* Formulaire de profil */
+    .profile-section {
+      background: var(--color-white);
+      border-radius: var(--border-radius-2xl);
+      padding: var(--spacing-2xl);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .profile-section h3 {
+      font-size: var(--font-size-lg);
+      color: var(--color-primary);
+      margin-bottom: var(--spacing-xl);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 1px solid var(--color-gray-200);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    /* Responsive */
+    
+  </style>
+  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
+</head>
+
+<body>
+
+<!-- ══ HEADER ════════════════════════════════════════════════ -->
+<header id="site-header" class="site-header header-light" role="banner">
+  <nav class="navbar" aria-label="Hauptnavigation">
+    <a href="index.html" class="logo" aria-label="KreditProfi Deutschland">
+      <div class="logo-icon">💰</div>
+      <div class="logo-text" style="color:var(--color-primary);">KreditProfi<span>Deutschland</span></div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html"      class="nav-link" style="color:var(--color-primary);">Startseite</a></li>
+      <li><a href="leistungen.html" class="nav-link" style="color:var(--color-primary);">Leistungen</a></li>
+      <li><a href="simulation.html" class="nav-link" style="color:var(--color-primary);">Kreditrechner</a></li>
+      <li><a href="kontakt.html"    class="nav-link" style="color:var(--color-primary);">Kontakt</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span id="nav-user-greeting" style="font-size:var(--font-size-sm);color:var(--color-gray-600);font-weight:500;"></span>
+      <a href="mein-konto.html#notifications" id="nav-notif-area" class="nav-notif" style="background:rgba(10,22,40,0.08);color:var(--color-primary);" aria-label="Benachrichtigungen">
+        🔔<span class="notif-badge" id="nav-notif-count" style="display:none;">0</span>
+      </a>
+      <button class="btn btn-outline btn-sm" onclick="window.KP?.logout()">Abmelden</button>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">
+        <span style="background:var(--color-primary);"></span>
+        <span style="background:var(--color-primary);"></span>
+        <span style="background:var(--color-primary);"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<nav id="mobile-menu" class="mobile-menu">
+  <a href="index.html"      class="mobile-nav-link">🏠 Startseite</a>
+  <a href="leistungen.html" class="mobile-nav-link">📋 Leistungen</a>
+  <a href="simulation.html" class="mobile-nav-link">🧮 Kreditrechner</a>
+  <a href="kontakt.html"    class="mobile-nav-link">✉️ Kontakt</a>
+  <hr style="border-color:rgba(255,255,255,0.1);margin:1rem 0;">
+  <button class="btn btn-outline-white btn-full" onclick="window.KP?.logout()">Abmelden</button>
+</nav>
+
+
+<!-- ══ PAGE PRINCIPALE ═══════════════════════════════════════ -->
+<div class="client-page">
+  <div class="client-inner">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="client-side" role="navigation" aria-label="Konto-Navigation">
+
+      <!-- Mini profil -->
+      <div class="client-profile-mini">
+        <div class="client-avatar-wrap" id="sidebar-avatar">KP</div>
+        <div class="client-name-mini"  id="sidebar-name">Wird geladen...</div>
+        <div class="client-email-mini" id="sidebar-email"></div>
+      </div>
+
+      <!-- Navigation -->
+      <nav>
+        <div class="client-nav-link active" data-panel="dashboard">
+          <span class="client-nav-icon">📊</span> Übersicht
+        </div>
+        <div class="client-nav-link" data-panel="dossier">
+          <span class="client-nav-icon">📋</span> Mein Antrag
+        </div>
+        <div class="client-nav-link" data-panel="documents" id="nav-documents">
+          <span class="client-nav-icon">📎</span> Dokumente
+        </div>
+        <div class="client-nav-link" data-panel="history">
+          <span class="client-nav-icon">📜</span> Verlauf
+        </div>
+        <div class="client-nav-link" data-panel="profile">
+          <span class="client-nav-icon">👤</span> Mein Profil
+        </div>
+        <div class="client-nav-link" data-panel="notifications" id="nav-notifs-link">
+          <span class="client-nav-icon">🔔</span> Benachrichtigungen
+          <span class="notif-badge" id="sidebar-notif-badge" style="display:none;margin-left:auto;">0</span>
+        </div>
+      </nav>
+
+      <div style="padding:var(--spacing-xl);margin-top:auto;">
+        <button class="btn btn-outline btn-full btn-sm" onclick="window.KP?.logout()" style="color:var(--color-error);border-color:var(--color-error);">
+          🚪 Abmelden
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── CONTENU PRINCIPAL ── -->
+    <main class="client-main" role="main">
+
+      <!-- Loader initial -->
+      <div id="client-loader" style="display:flex;align-items:center;justify-content:center;height:400px;">
+        <div style="text-align:center;">
+          <div class="loader" style="margin:0 auto 1rem;border-top-color:var(--color-accent);"></div>
+          <p style="color:var(--color-gray-500);font-size:var(--font-size-sm);">Daten werden geladen...</p>
+        </div>
+      </div>
+
+      <!-- ══ PANNEAU : DASHBOARD ══ -->
+      <div class="client-panel" id="panel-dashboard">
+
+        <div style="margin-bottom:var(--spacing-xl);">
+          <h1 style="font-size:1.6rem;color:var(--color-primary);">Willkommen zurück, <span id="welcome-name">…</span>! 👋</h1>
+          <p style="color:var(--color-gray-500);font-size:var(--font-size-sm);">Hier sehen Sie eine Übersicht Ihres Kreditantrags.</p>
+        </div>
+
+        <!-- Cartes de résumé -->
+        <div class="client-stats-grid">
+
+          <div class="admin-stat-card stat-blue">
+            <div class="admin-stat-icon">📋</div>
+            <div>
+              <div class="admin-stat-label">Antragsnummer</div>
+              <div class="admin-stat-value" id="dash-dossier-number" style="font-size:1rem;">—</div>
+            </div>
+          </div>
+
+          <div class="admin-stat-card stat-gold">
+            <div class="admin-stat-icon">💶</div>
+            <div>
+              <div class="admin-stat-label">Beantragter Betrag</div>
+              <div class="admin-stat-value" id="dash-amount" style="font-size:1.2rem;">—</div>
+            </div>
+          </div>
+
+          <div class="admin-stat-card stat-green">
+            <div class="admin-stat-icon">📅</div>
+            <div>
+              <div class="admin-stat-label">Eingereicht am</div>
+              <div class="admin-stat-value" id="dash-date" style="font-size:1rem;">—</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Statut principal -->
+        <div class="dossier-status-card" id="dash-status-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:var(--spacing-xl);">
+            <div>
+              <div style="font-size:var(--font-size-xs);font-weight:700;color:var(--color-gray-400);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">Aktueller Status</div>
+              <div id="dash-status-badge" class="badge" style="font-size:0.85rem;padding:8px 18px;">Wird geladen...</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:var(--font-size-xs);color:var(--color-gray-400);margin-bottom:2px;">Kreditart</div>
+              <div id="dash-loan-type" style="font-weight:700;color:var(--color-primary);">—</div>
+            </div>
+          </div>
+
+          <!-- Timeline de progression -->
+          <div class="status-timeline" id="status-timeline">
+            <div class="status-timeline-fill" id="status-fill" style="width:0%;"></div>
+            <div class="status-step" id="step-pending">
+              <div class="status-step-dot">⏳</div>
+              <span class="status-step-label">Eingereicht</span>
+            </div>
+            <div class="status-step" id="step-review">
+              <div class="status-step-dot">🔍</div>
+              <span class="status-step-label">In Prüfung</span>
+            </div>
+            <div class="status-step" id="step-approved">
+              <div class="status-step-dot">✅</div>
+              <span class="status-step-label">Genehmigt</span>
+            </div>
+            <div class="status-step" id="step-payout">
+              <div class="status-step-dot">💰</div>
+              <span class="status-step-label">Auszahlung</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message contextuel selon le statut -->
+        <div id="status-message" style="background:var(--color-bg-light);border-radius:var(--border-radius-xl);padding:var(--spacing-xl);margin-bottom:var(--spacing-xl);">
+          <p id="status-message-text" style="color:var(--color-gray-600);font-size:var(--font-size-sm);margin:0;"></p>
+        </div>
+
+        <!-- CTA rapides -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-lg);">
+          <button class="btn btn-primary btn-full" onclick="ClientUI.showPanel('documents')">
+            📎 Dokumente hochladen
+          </button>
+          <a href="kontakt.html" class="btn btn-outline btn-full">✉️ Berater kontaktieren</a>
+        </div>
+
+      </div><!-- /panel-dashboard -->
+
+
+      <!-- ══ PANNEAU : MON DOSSIER ══ -->
+      <div class="client-panel" id="panel-dossier">
+
+        <h2 style="font-size:1.4rem;color:var(--color-primary);margin-bottom:var(--spacing-xl);">📋 Mein Kreditantrag</h2>
+
+        <div style="background:var(--color-white);border-radius:var(--border-radius-2xl);padding:var(--spacing-2xl);box-shadow:var(--shadow-sm);" id="dossier-details">
+          <p style="color:var(--color-gray-400);">Wird geladen...</p>
+        </div>
+
+      </div>
+
+
+      <!-- ══ PANNEAU : DOCUMENTS ══ -->
+      <div class="client-panel" id="panel-documents">
+
+        <h2 style="font-size:1.4rem;color:var(--color-primary);margin-bottom:var(--spacing-sm);">📎 Dokumente hochladen</h2>
+        <p style="color:var(--color-gray-500);font-size:var(--font-size-sm);margin-bottom:var(--spacing-xl);">
+          Laden Sie die für die Bearbeitung Ihres Antrags erforderlichen Dokumente sicher hoch.
+        </p>
+
+        <!-- Message verrouillé / déverrouillé -->
+        <div id="upload-locked-msg" class="alert alert-warning" style="margin-bottom:var(--spacing-xl);">
+          <span>🔒</span>
+          <div>
+            <strong>Upload gesperrt</strong><br>
+            Ihr Antrag wird geprüft. Der Upload wird nach Genehmigung freigeschaltet.
+          </div>
+        </div>
+
+        <div id="upload-unlocked-msg" class="alert" style="display:none;margin-bottom:var(--spacing-xl);background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);">
+          <span>✅</span>
+          <div>
+            <strong style="color:#15803d;">Upload freigeschaltet!</strong><br>
+            <span style="font-size:var(--font-size-sm);color:#15803d;">Ihr Antrag wurde genehmigt. Laden Sie jetzt Ihre Dokumente hoch.</span>
+          </div>
+        </div>
+
+        <!-- Sélecteur de type de document -->
+        <div class="form-group" id="upload-type-group" style="display:none;">
+          <label class="form-label" for="doc-type-select">Dokumenttyp <span class="required">*</span></label>
+          <select id="doc-type-select" class="form-control">
+            <option value="personalausweis">Personalausweis oder Reisepass (max. 5 MB)</option>
+            <option value="steuerbescheid">Steuerbescheid (max. 10 MB)</option>
+            <option value="gehaltsabrechnung">Gehaltsabrechnung (max. 5 MB je Datei)</option>
+            <option value="jahresabschluss">Jahresabschluss / EÜR (max. 10 MB)</option>
+            <option value="sonstige">Sonstige Unterlagen</option>
+          </select>
+        </div>
+
+        <!-- Zone de drop -->
+        <div class="doc-upload-zone locked" id="drop-zone">
+          <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+          <div style="font-size:3rem;margin-bottom:var(--spacing-md);">📤</div>
+          <p style="font-weight:700;color:var(--color-primary);margin-bottom:var(--spacing-sm);">
+            Datei hierher ziehen oder klicken zum Auswählen
+          </p>
+          <p style="font-size:var(--font-size-xs);color:var(--color-gray-500);">
+            PDF, JPG, PNG — Max. 10 MB pro Datei
+          </p>
+        </div>
+
+        <!-- Barre de progression upload -->
+        <div class="upload-progress-wrap" id="upload-progress-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:var(--font-size-xs);color:var(--color-gray-500);margin-bottom:4px;">
+            <span id="upload-filename">Datei.pdf</span>
+            <span id="upload-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="upload-bar" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <!-- Liste des documents existants -->
+        <div style="margin-top:var(--spacing-2xl);">
+          <h3 style="font-size:1rem;font-weight:700;color:var(--color-primary);margin-bottom:var(--spacing-lg);">
+            Hochgeladene Dokumente
+          </h3>
+          <div id="doc-list">
+            <p style="color:var(--color-gray-400);font-size:var(--font-size-sm);">Noch keine Dokumente hochgeladen.</p>
+          </div>
+        </div>
+
+      </div><!-- /panel-documents -->
+
+
+      <!-- ══ PANNEAU : HISTORIQUE ══ -->
+      <div class="client-panel" id="panel-history">
+
+        <h2 style="font-size:1.4rem;color:var(--color-primary);margin-bottom:var(--spacing-xl);">📜 Antragsverlauf</h2>
+
+        <div id="history-list" style="background:var(--color-white);border-radius:var(--border-radius-2xl);padding:var(--spacing-2xl);box-shadow:var(--shadow-sm);">
+          <p style="color:var(--color-gray-400);">Wird geladen...</p>
+        </div>
+
+      </div>
+
+
+      <!-- ══ PANNEAU : PROFIL ══ -->
+      <div class="client-panel" id="panel-profile">
+
+        <h2 style="font-size:1.4rem;color:var(--color-primary);margin-bottom:var(--spacing-xl);">👤 Mein Profil</h2>
+
+        <div id="profile-success" class="alert alert-success" style="display:none;margin-bottom:var(--spacing-lg);">
+          <span>✅</span><div>Ihre Daten wurden erfolgreich aktualisiert.</div>
+        </div>
+
+        <div class="profile-section">
+          <h3>📋 Persönliche Daten</h3>
+          <form id="profile-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="p-vorname">Vorname</label>
+                <input type="text" id="p-vorname" name="vorname" class="form-control" autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-nachname">Nachname</label>
+                <input type="text" id="p-nachname" name="nachname" class="form-control" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="p-telefon">Telefon</label>
+                <input type="tel" id="p-telefon" name="telefon" class="form-control" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-email">E-Mail</label>
+                <input type="email" id="p-email" class="form-control" disabled style="background:var(--color-bg-light);">
+                <span class="form-hint">E-Mail kann nicht geändert werden.</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-strasse">Straße und Hausnummer</label>
+              <input type="text" id="p-strasse" name="strasse" class="form-control" autocomplete="street-address">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="p-plz">Postleitzahl</label>
+                <input type="text" id="p-plz" name="plz" class="form-control" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-stadt">Stadt</label>
+                <input type="text" id="p-stadt" name="stadt" class="form-control" autocomplete="address-level2">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="profile-save-btn">
+              <span id="profile-save-label">💾 Änderungen speichern</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Informations bancaires (lecture seule) -->
+        <div class="profile-section">
+          <h3>🏦 Bankverbindung</h3>
+          <p style="font-size:var(--font-size-sm);color:var(--color-gray-500);margin-bottom:var(--spacing-lg);">
+            Für Änderungen Ihrer Bankverbindung kontaktieren Sie bitte unseren Support.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-md);">
+            <div>
+              <div style="font-size:var(--font-size-xs);color:var(--color-gray-400);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">IBAN</div>
+              <div id="profile-iban" style="font-weight:600;color:var(--color-primary);font-size:var(--font-size-sm);">—</div>
+            </div>
+            <div>
+              <div style="font-size:var(--font-size-xs);color:var(--color-gray-400);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">BIC</div>
+              <div id="profile-bic" style="font-weight:600;color:var(--color-primary);font-size:var(--font-size-sm);">—</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /panel-profile -->
+
+
+      <!-- ══ PANNEAU : NOTIFICATIONS ══ -->
+      <div class="client-panel" id="panel-notifications">
+
+        <h2 style="font-size:1.4rem;color:var(--color-primary);margin-bottom:var(--spacing-xl);">🔔 Benachrichtigungen</h2>
+
+        <div id="notif-list">
+          <div style="background:var(--color-white);border-radius:var(--border-radius-xl);padding:var(--spacing-2xl);box-shadow:var(--shadow-sm);text-align:center;">
+            <div style="font-size:3rem;margin-bottom:var(--spacing-lg);">🔔</div>
+            <p style="color:var(--color-gray-500);">Alle Benachrichtigungen werden hier angezeigt,<br>sobald sich der Status Ihres Antrags ändert.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </main><!-- /client-main -->
+  </div><!-- /client-inner -->
+</div><!-- /client-page -->
+
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
+
+<!-- ══ NAVIGATION MOBILE CLIENT (visible < 1024px) ══════════ -->
+<nav class="client-mobile-nav" role="navigation" aria-label="Mobile Konto-Navigation">
+  <button class="client-mobile-nav-btn active" onclick="ClientUI.showPanel('dashboard'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+    <span class="nav-icon">📊</span>Übersicht
+  </button>
+  <button class="client-mobile-nav-btn" onclick="ClientUI.showPanel('dossier'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+    <span class="nav-icon">📋</span>Antrag
+  </button>
+  <button class="client-mobile-nav-btn" onclick="ClientUI.showPanel('documents'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+    <span class="nav-icon">📎</span>Dokumente
+  </button>
+  <button class="client-mobile-nav-btn" onclick="ClientUI.showPanel('profile'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+    <span class="nav-icon">👤</span>Profil
+  </button>
+  <button class="client-mobile-nav-btn" onclick="window.KP?.logout()">
+    <span class="nav-icon">🚪</span>Abmelden
+  </button>
+</nav>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/animations.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/client.js"></script>
+
+</body>
+</html>

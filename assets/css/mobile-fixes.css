@@ -1,0 +1,745 @@
+/* ============================================================
+   mobile-fixes.css — Corrections mobiles ciblées par page
+   KreditProfi Deutschland — Overrides finaux pour le mobile
+   Ce fichier doit être chargé EN DERNIER dans toutes les pages
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   CORRECTIFS COMMUNS À TOUTES LES PAGES
+══════════════════════════════════════════════════════════ */
+
+/* Empêcher le débordement horizontal global */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Images responsives */
+img { max-width: 100%; height: auto; }
+
+/* Canvas responsive */
+canvas { max-width: 100% !important; }
+
+/* Tableaux scrollables sur mobile */
+.table-wrapper,
+.adm-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Boutons full-width dans les CTA mobiles */
+@media (max-width: 480px) {
+  .hero-cta .btn,
+  .loan-cta-bar .btn { width: 100%; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   INDEX.HTML — Startseite
+══════════════════════════════════════════════════════════ */
+
+/* Stats grid : 4 colonnes → 2 colonnes sur tablette, 2 sur mobile */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .stat-item {
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-gray-200) !important;
+    padding: 1.25rem 1rem !important;
+  }
+  .stat-item:last-child { border-bottom: none !important; }
+  .stat-item:nth-child(2) { border-right: none !important; }
+  .stat-item:nth-child(3) { border-bottom: 1px solid var(--color-gray-200) !important; }
+}
+
+/* Prêts grid : 5 colonnes → 3 → 2 → 1 */
+@media (max-width: 1100px) { .loans-grid { grid-template-columns: repeat(3, 1fr) !important; } }
+@media (max-width: 768px)  { .loans-grid { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 420px)  { .loans-grid { grid-template-columns: 1fr !important; } }
+
+/* Avantages : 3 colonnes → 2 → 1 */
+@media (max-width: 900px) { .advantages-grid { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 600px) { .advantages-grid { grid-template-columns: 1fr !important; } }
+
+/* Quick stats dans le hero : toujours 2 colonnes */
+@media (max-width: 768px) {
+  .hero-quick-stats {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+    border-top: 1px solid rgba(255,255,255,0.1) !important;
+    padding-top: 1.5rem !important;
+  }
+}
+
+/* Section chiffres clés (gradient bleu, 4 compteurs) */
+.gradient-primary .grid-4,
+.gradient-primary [class*="grid"] {
+  display: grid;
+}
+@media (max-width: 768px) {
+  .gradient-primary .grid-4 { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 480px) {
+  .gradient-primary .grid-4 { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* Partenaires : wrap sur mobile */
+@media (max-width: 768px) {
+  .partners-strip {
+    gap: 0.75rem !important;
+    justify-content: center !important;
+  }
+  .partner-logo-svg {
+    font-size: 0.8rem !important;
+    padding: 6px 10px !important;
+  }
+}
+
+/* CTA finale : rassurances en colonne */
+@media (max-width: 600px) {
+  .cta-section [style*="display:flex;gap:2rem"] {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   LEISTUNGEN.HTML — Services
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Navigation des prêts : scroll horizontal */
+  .loan-nav {
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding-bottom: 8px !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    margin-bottom: 2rem !important;
+  }
+  .loan-nav::-webkit-scrollbar { display: none; }
+  .loan-nav-btn {
+    flex-shrink: 0 !important;
+    font-size: 0.78rem !important;
+    padding: 8px 12px !important;
+    border-radius: var(--border-radius-full) !important;
+    white-space: nowrap !important;
+  }
+
+  /* Fiches détaillées */
+  .loan-detail-image { height: 180px !important; }
+  .loan-detail-body  { padding: 1.25rem !important; }
+
+  .loan-detail-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+  .loan-detail-icon {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 1.8rem !important;
+  }
+  .loan-detail-title-area h2 { font-size: 1.4rem !important; }
+
+  .loan-conditions {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.5rem !important;
+  }
+  .condition-item { padding: 0.75rem !important; }
+  .condition-value { font-size: 1rem !important; }
+
+  .loan-detail-columns { grid-template-columns: 1fr !important; gap: 1.25rem !important; }
+
+  .eligibility-list { grid-template-columns: 1fr !important; }
+  .eligibility-item { font-size: 0.85rem !important; }
+
+  .loan-cta-bar {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 1rem !important;
+    padding: 1.25rem !important;
+  }
+  .loan-cta-bar [style*="display:flex"] {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .loan-cta-bar .btn { width: 100% !important; }
+}
+
+@media (max-width: 480px) {
+  .loan-conditions { grid-template-columns: 1fr !important; }
+  .loan-detail-image { height: 150px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   SIMULATION.HTML — Kreditrechner
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Sélecteur types de prêts : scroll horizontal */
+  #loan-type-selector {
+    display: flex !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    margin-bottom: 1.5rem !important;
+  }
+  #loan-type-selector::-webkit-scrollbar { display: none; }
+
+  .loan-type-btn {
+    flex-shrink: 0 !important;
+    min-width: 76px !important;
+    max-width: 100px !important;
+    padding: 10px 8px !important;
+    border-radius: 12px !important;
+  }
+  .loan-type-btn .type-icon  { font-size: 1.3rem !important; }
+  .loan-type-btn .type-label { font-size: 0.65rem !important; }
+
+  .simulator-controls { padding: 1.25rem !important; }
+  .simulator-results  { padding: 1.25rem !important; border-radius: 16px !important; }
+
+  .result-card.highlight .result-value { font-size: 1.8rem !important; }
+  .result-value { font-size: 1.1rem !important; }
+
+  .results-mini-grid { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
+
+  /* Résumé step1 */
+  #step1-summary .step1-summary-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Tableau récapitulatif + plan amortissement */
+  .amortization-toggle { font-size: 0.875rem !important; padding: 0.875rem 1rem !important; }
+  .chart-legend { flex-wrap: wrap !important; gap: 0.5rem !important; justify-content: flex-start !important; }
+  .legend-item { font-size: 0.75rem !important; }
+
+  /* Bloc 3 CTAs sous le simulateur */
+  #panel-dashboard ~ section [style*="grid-template-columns: repeat(3"],
+  section:last-of-type [style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-mini-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   UEBER-UNS.HTML — Über uns
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Section intro */
+  .about-intro-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+  .about-intro-image img { height: 260px !important; }
+  .floating-badge {
+    right: 1rem !important;
+    bottom: -14px !important;
+    padding: 0.75rem 1rem !important;
+  }
+  .floating-badge .badge-value { font-size: 1.6rem !important; }
+
+  /* Chiffres clés (gradient section) */
+  .gradient-primary .grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Mission Vision Valeurs */
+  .mvv-grid { grid-template-columns: 1fr !important; }
+
+  /* Timeline */
+  .timeline { padding-left: 0.5rem !important; }
+  .timeline::before { left: 20px !important; transform: none !important; width: 2px !important; }
+  .timeline-entry { grid-template-columns: 50px 1fr !important; gap: 0 !important; margin-bottom: 1.25rem !important; }
+  .timeline-dot-wrap { justify-content: flex-start !important; padding-right: 0 !important; }
+  .timeline-dot { width: 42px !important; height: 42px !important; font-size: 0.7rem !important; }
+  .timeline-content { padding: 1rem !important; margin-left: 0.5rem !important; }
+  .timeline-year { font-size: 0.65rem !important; }
+  .timeline-title { font-size: 1rem !important; }
+  .timeline-desc { font-size: 0.85rem !important; }
+  .timeline-empty { display: none !important; }
+  /* Odd entries (2010, 2015, 2021): force dot first, content second */
+  .timeline-entry:nth-child(odd) .timeline-dot-wrap { order: 1 !important; }
+  .timeline-entry:nth-child(odd) .timeline-content  { order: 2 !important; }
+  /* Even entries: neutralise desktop reordering */
+  .timeline-entry:nth-child(even) .timeline-content:first-child { order: unset !important; }
+  .timeline-entry:nth-child(even) .timeline-dot-wrap { order: unset !important; }
+
+  /* Équipe */
+  .team-grid { grid-template-columns: 1fr 1fr !important; gap: 1rem !important; }
+  .team-card img { height: 200px !important; }
+  .team-name { font-size: 0.95rem !important; }
+  .team-desc { display: none !important; }
+
+  /* Certifications */
+  .cert-grid { grid-template-columns: 1fr !important; }
+  .cert-card { padding: 1.25rem !important; }
+
+  /* Valeurs */
+  .values-grid { grid-template-columns: 1fr !important; }
+  .value-icon { width: 80px !important; height: 80px !important; font-size: 2.4rem !important; }
+}
+
+@media (max-width: 480px) {
+  .team-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   KONTAKT.HTML — Kontakt
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .contact-layout { grid-template-columns: 1fr !important; }
+  .contact-info-card { position: static !important; margin-bottom: 1.5rem !important; }
+  .map-container { height: 180px !important; }
+}
+
+@media (max-width: 768px) {
+  .contact-form-card { padding: 1.25rem !important; }
+  .hours-grid { grid-template-columns: 1fr 1fr !important; gap: 4px !important; }
+  .social-links { gap: 0.5rem !important; }
+
+  /* FAQ accordéon */
+  .accordion-header { padding: 1rem 1.25rem !important; font-size: 0.875rem !important; line-height: 1.5 !important; }
+  .accordion-item.open .accordion-body { padding: 0.875rem 1.25rem 1.25rem !important; font-size: 0.875rem !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   BEANTRAGEN.HTML — Kreditantrag (Wizard)
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Indicateur d'étapes */
+  #wizard-steps-indicator {
+    gap: 0 !important;
+    padding: 0 !important;
+    margin-bottom: 1rem !important;
+  }
+  #wizard-steps-indicator .wizard-step-circle {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 12px !important;
+  }
+  #wizard-steps-indicator .wizard-step-label { display: none !important; }
+  #wizard-steps-indicator::before { display: none !important; }
+
+  /* Grille types de prêts */
+  #loan-type-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 0.5rem !important; }
+  .loan-type-option { min-width: unset !important; padding: 10px 6px !important; }
+  .loan-type-option .opt-icon  { font-size: 1.4rem !important; }
+  .loan-type-option .opt-label { font-size: 0.6rem !important; }
+  .loan-type-option .opt-rate  { font-size: 9px !important; }
+
+  /* Résumé étape 1 */
+  #step1-summary { padding: 1rem !important; }
+  .step1-summary-grid { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
+  .step1-sum-item .val { font-size: 1rem !important; }
+
+  /* Navigation wizard */
+  .wizard-nav { gap: 0.75rem !important; padding: 0.875rem 1.25rem !important; }
+
+  /* Résumé final étape 5 */
+  #panel-step-5 [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Page confirmation */
+  .confirmation-wrap { padding: 2rem 1rem !important; }
+  .dossier-number { padding: 1rem 1.25rem !important; display: block !important; }
+  .dossier-number .number { font-size: 1.4rem !important; letter-spacing: 0.03em !important; }
+
+  /* Étapes suivantes */
+  .confirmation-wrap [style*="max-width: 500px"] { max-width: 100% !important; }
+}
+
+@media (max-width: 480px) {
+  #loan-type-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .wizard-card-header h2 { font-size: 1.1rem !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   MEIN-KONTO.HTML — Espace client
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .client-page .client-inner { grid-template-columns: 1fr !important; }
+  .client-side { display: none !important; }
+
+  /* Barre de navigation client mobile (tabs en haut) */
+  .client-page .client-main { padding: 1rem !important; }
+}
+
+@media (max-width: 768px) {
+  /* Cartes stats dashboard (3 colonnes inline) */
+  #panel-dashboard > div:first-of-type,
+  #panel-dashboard [style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Card dossier status */
+  .dossier-status-card { padding: 1.25rem !important; }
+  #dash-status-badge { font-size: 0.8rem !important; padding: 6px 14px !important; }
+
+  /* Timeline statut */
+  .status-timeline {
+    padding: 0 0.25rem !important;
+    margin: 1rem 0 !important;
+  }
+  .status-timeline::before { top: 14px !important; left: 8% !important; right: 8% !important; }
+  .status-timeline-fill    { top: 14px !important; }
+  .status-step-dot { width: 28px !important; height: 28px !important; font-size: 10px !important; }
+  .status-step-label { font-size: 8px !important; max-width: 50px !important; }
+
+  /* Message contextuel */
+  #status-message { padding: 1rem !important; }
+  #status-message-text { font-size: 0.85rem !important; }
+
+  /* CTA rapides */
+  #panel-dashboard [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Profil : sections */
+  .profile-section { padding: 1.25rem !important; }
+  .profile-section h3 { font-size: 1rem !important; }
+
+  /* Infos bancaires */
+  #panel-profile [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Documents : zone upload */
+  .doc-upload-zone { padding: 1.5rem 1rem !important; }
+  .doc-upload-zone .upload-icon { font-size: 2rem !important; }
+  .doc-list-item { padding: 0.75rem 1rem !important; }
+  .doc-name { font-size: 0.8rem !important; }
+
+  /* Dossier details */
+  #dossier-details .detail-grid { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; }
+}
+
+@media (max-width: 480px) {
+  #dossier-details .detail-grid { grid-template-columns: 1fr !important; }
+  .status-step-dot { width: 24px !important; height: 24px !important; font-size: 9px !important; }
+}
+
+/* Navigation rapide mobile pour espace client (barre horizontale) */
+@media (max-width: 1024px) {
+  .client-page {
+    padding-top: var(--header-height) !important;
+  }
+
+  /* Créer une barre de nav mobile */
+  .client-inner::before {
+    content: '';
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   ADMIN.HTML — Interface administrateur
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .adm-toggle-btn { display: flex !important; }
+  .adm-sidebar { transform: translateX(-100%) !important; transition: transform 0.3s ease !important; }
+  .adm-sidebar.open { transform: translateX(0) !important; }
+  .adm-main { margin-left: 0 !important; }
+  .adm-topbar { padding-left: 3.5rem !important; }
+}
+
+@media (max-width: 768px) {
+  .stats-row {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* 2ème rangée de stats (3 colonnes inline) */
+  #panel-dashboard > .adm-content > div[style*="grid-template-columns: 1fr 1fr 1fr"],
+  #panel-dashboard [style*="grid-template-columns: 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Graphiques côte à côte → colonne */
+  #panel-dashboard [style*="grid-template-columns: 2fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* CMS grids 2 colonnes → 1 */
+  #panel-settings [style*="grid-template-columns: 1fr 1fr"],
+  #cms-rates-grid,
+  #panel-cms [style*="grid-template-columns: 1fr 1fr"],
+  #modal-dossier-body .detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .adm-card { padding: 1.25rem !important; }
+  .adm-topbar { height: 52px !important; }
+  .adm-page-title { font-size: 0.95rem !important; }
+  .adm-content { padding: 1rem !important; }
+  .adm-filters { flex-direction: column !important; gap: 0.75rem !important; }
+  .adm-search, .adm-filter-select { width: 100% !important; }
+
+  /* Modals admin */
+  .modal-body .detail-grid { grid-template-columns: 1fr 1fr !important; }
+  .modal-footer { flex-wrap: wrap !important; }
+  .modal-footer .btn { flex: 1 !important; min-width: 120px !important; }
+  #modal-status-select { width: 100% !important; }
+  #modal-admin-note { width: 100% !important; }
+
+  /* CMS sections */
+  .cms-section-header { padding: 0.875rem 1rem !important; font-size: 0.875rem !important; }
+  .cms-section-body   { padding: 1rem !important; }
+
+  /* SMTP grid */
+  #panel-settings [style*="grid-template-columns: 1fr 1fr"],
+  #panel-settings .form-row { grid-template-columns: 1fr !important; }
+
+  /* Tableau admin : colonnes moins importantes masquées */
+  .adm-table th:nth-child(4),
+  .adm-table td:nth-child(4) { display: none !important; }
+}
+
+@media (max-width: 480px) {
+  .stats-row { grid-template-columns: 1fr 1fr !important; }
+  .admin-stat-card { padding: 1rem !important; }
+  .admin-stat-value { font-size: 1.3rem !important; }
+  .admin-stat-label { font-size: 0.7rem !important; }
+
+  .adm-table th:nth-child(3),
+  .adm-table td:nth-child(3),
+  .adm-table th:nth-child(6),
+  .adm-table td:nth-child(6) { display: none !important; }
+
+  #loan-type-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   LOGIN.HTML
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .login-page { grid-template-columns: 1fr !important; min-height: 100vh !important; }
+  .login-left  { display: none !important; }
+  .login-right {
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2rem 1.25rem !important;
+  }
+  .login-form-wrap { max-width: 100% !important; }
+  .login-form-wrap h1 { font-size: 1.6rem !important; text-align: center !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   404.HTML
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+  .error-number { font-size: clamp(6rem, 25vw, 10rem) !important; }
+  .error-links { flex-direction: column !important; align-items: center !important; }
+  .error-links .btn { width: 100% !important; max-width: 280px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   FOOTER — Toutes les pages
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr !important; gap: 1.75rem !important; }
+  .footer-main { padding: 2.5rem 0 1.75rem !important; }
+  .footer-bottom-inner { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 0.75rem !important; }
+  .footer-legal-links { flex-wrap: wrap !important; justify-content: center !important; gap: 0.75rem !important; }
+  .social-links { justify-content: flex-start !important; }
+  .footer-certs { gap: 0.5rem !important; flex-wrap: wrap !important; }
+  .cert-badge { font-size: 0.7rem !important; }
+}
+
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   HEADER / NAVBAR — Toutes les pages
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .navbar { padding: 0 1rem !important; }
+  .logo-text { font-size: 1.05rem !important; }
+  .logo-icon { width: 36px !important; height: 36px !important; font-size: 18px !important; }
+  .nav-actions { gap: 0.5rem !important; }
+}
+
+@media (max-width: 480px) {
+  .logo-text span { display: none !important; }
+  .logo-text { font-size: 1rem !important; }
+  .nav-actions .btn-sm { padding: 7px 12px !important; font-size: 0.78rem !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   COMPOSANTS GLOBAUX
+══════════════════════════════════════════════════════════ */
+
+/* Toast notifications */
+@media (max-width: 768px) {
+  .toast-container { left: 0.75rem !important; right: 0.75rem !important; top: 80px !important; max-width: calc(100% - 1.5rem) !important; }
+  .toast { padding: 0.875rem !important; }
+  .toast-title   { font-size: 0.8rem !important; }
+  .toast-message { font-size: 0.78rem !important; }
+}
+
+/* Modals */
+@media (max-width: 768px) {
+  .modal-backdrop { padding: 0 !important; align-items: flex-end !important; }
+  .modal { border-radius: 20px 20px 0 0 !important; max-height: 90vh !important; overflow-y: auto !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .modal-header { padding: 1.25rem !important; }
+  .modal-body   { padding: 1.25rem !important; }
+  .modal-footer { padding: 1rem 1.25rem 1.5rem !important; gap: 0.625rem !important; }
+}
+
+/* Accordéon */
+@media (max-width: 768px) {
+  .accordion-item { margin-bottom: 0.625rem !important; }
+  .accordion-header { padding: 0.875rem 1rem !important; font-size: 0.85rem !important; gap: 0.75rem !important; }
+  .accordion-icon { min-width: 22px !important; width: 22px !important; height: 22px !important; }
+  .accordion-item.open .accordion-body { padding: 0.75rem 1rem 1rem !important; font-size: 0.85rem !important; line-height: 1.7 !important; }
+}
+
+/* Range sliders */
+@media (max-width: 768px) {
+  .range-slider { height: 8px !important; }
+  .range-slider::-webkit-slider-thumb { width: 28px !important; height: 28px !important; }
+  .slider-value-display { font-size: 1rem !important; min-width: 100px !important; }
+}
+
+/* Upload zone */
+@media (max-width: 768px) {
+  .doc-upload-zone { padding: 1.5rem 1rem !important; }
+  .upload-icon { font-size: 2.2rem !important; margin-bottom: 0.75rem !important; }
+  .upload-title { font-size: 0.95rem !important; }
+}
+
+/* Pagination */
+@media (max-width: 480px) {
+  .pagination { gap: 0.25rem !important; }
+  .page-btn { width: 34px !important; height: 34px !important; font-size: 0.8rem !important; }
+}
+
+/* Wizard progress global */
+@media (max-width: 768px) {
+  .wizard-progress { margin-bottom: 1.5rem !important; }
+  .wizard-progress-bar-outer { margin-bottom: 1.5rem !important; }
+}
+
+/* Sections de formulaires */
+@media (max-width: 768px) {
+  .form-group { margin-bottom: 1rem !important; }
+  .form-label { font-size: 0.82rem !important; margin-bottom: 4px !important; }
+  .form-control { padding: 10px 14px !important; font-size: 0.9rem !important; }
+  .form-hint { font-size: 0.72rem !important; }
+  .form-error { font-size: 0.72rem !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   CLASSES DE GRIDS ADMIN (remplacent les styles inline)
+══════════════════════════════════════════════════════════ */
+
+/* Grid 3 colonnes égales */
+.adm-inline-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Grid 2+1 (graphiques) */
+.adm-inline-grid-2-1 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+/* Grid 2 colonnes */
+.adm-inline-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+/* Grid stats client (3 colonnes) */
+.client-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* ── Responsive pour ces classes ── */
+@media (max-width: 1024px) {
+  .adm-inline-grid-3  { grid-template-columns: 1fr 1fr !important; }
+  .adm-inline-grid-2-1{ grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 768px) {
+  .adm-inline-grid-3  { grid-template-columns: 1fr 1fr !important; gap: 0.75rem !important; margin-bottom: 1.5rem !important; }
+  .adm-inline-grid-2-1{ grid-template-columns: 1fr !important; gap: 1rem !important; }
+  .adm-inline-grid-2  { grid-template-columns: 1fr !important; gap: 1rem !important; }
+  .client-stats-grid  { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
+}
+
+@media (max-width: 480px) {
+  .adm-inline-grid-3 { grid-template-columns: 1fr 1fr !important; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   NAV MOBILE ESPACE CLIENT (barre tabs en bas)
+══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+
+  /* Afficher une barre de navigation mobile en bas */
+  .client-mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--color-gray-200);
+    z-index: var(--z-sticky);
+    box-shadow: 0 -4px 16px rgba(10,22,40,0.08);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .client-mobile-nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--color-gray-500);
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--font-body);
+    transition: color 0.2s;
+  }
+
+  .client-mobile-nav-btn .nav-icon { font-size: 1.3rem; }
+  .client-mobile-nav-btn.active { color: var(--color-accent); }
+
+  /* Ajouter espace en bas pour la barre */
+  .client-main { padding-bottom: 80px !important; }
+}
+
+@media (min-width: 1025px) {
+  .client-mobile-nav { display: none; }
+}

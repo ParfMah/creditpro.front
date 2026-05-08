@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anmelden bei KreditProfi Deutschland – Zugang zu Ihrem Kundenkonto.">
+  <title>Anmelden – KreditProfi Deutschland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* Côté gauche : image + branding */
+    .login-left {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-4xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-left::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 60%);
+      border-radius: 50%;
+    }
+
+    .login-left-content { position: relative; z-index: 1; text-align: center; }
+
+    .login-left-logo { margin-bottom: var(--spacing-3xl); }
+
+    .login-feature-list { list-style: none; text-align: left; }
+    .login-feature-list li {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      color: rgba(255,255,255,0.75);
+      font-size: var(--font-size-sm);
+      padding: var(--spacing-sm) 0;
+    }
+    .login-feature-list li::before {
+      content: '✓';
+      width: 22px; height: 22px; min-width: 22px;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; color: var(--color-secondary);
+    }
+
+    /* Côté droit : formulaire */
+    .login-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-3xl) var(--spacing-4xl);
+      background: var(--color-white);
+    }
+
+    .login-form-wrap { width: 100%; max-width: 420px; }
+
+    .login-form-wrap h1 {
+      font-size: var(--font-size-3xl);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .login-form-wrap p.subtitle {
+      color: var(--color-gray-500);
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    /* Admin login badge */
+    .admin-hint {
+      background: rgba(30,58,138,0.06);
+      border: 1px solid rgba(30,58,138,0.15);
+      border-radius: var(--border-radius-lg);
+      padding: 12px 16px;
+      font-size: var(--font-size-xs);
+      color: var(--color-accent);
+      margin-bottom: var(--spacing-xl);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .login-page { grid-template-columns: 1fr; }
+      .login-left  { display: none; }
+      .login-right { padding: var(--spacing-2xl) var(--spacing-xl); min-height: 100vh; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
+</head>
+<body>
+
+<div class="login-page">
+
+  <!-- ── CÔTÉ GAUCHE ── -->
+  <div class="login-left">
+    <div class="login-left-content">
+      <div class="login-left-logo">
+        <a href="index.html" class="logo" aria-label="KreditProfi Deutschland">
+          <div class="logo-icon">💰</div>
+          <div class="logo-text" style="color:white;">KreditProfi<span>Deutschland</span></div>
+        </a>
+      </div>
+      <h2 style="color:white;font-size:1.8rem;margin-bottom:var(--spacing-lg);">
+        Willkommen zurück!
+      </h2>
+      <p style="color:rgba(255,255,255,0.65);font-size:var(--font-size-sm);margin-bottom:var(--spacing-2xl);max-width:360px;">
+        Melden Sie sich an, um Ihren Kreditantrag zu verfolgen, Dokumente hochzuladen und Ihre persönlichen Daten zu verwalten.
+      </p>
+      <ul class="login-feature-list">
+        <li>Status Ihres Kreditantrags in Echtzeit</li>
+        <li>Sichere Dokumentenübermittlung</li>
+        <li>Persönliche Benachrichtigungen</li>
+        <li>Vollständiger Antragshistorie</li>
+      </ul>
+      <div style="margin-top:var(--spacing-3xl);padding-top:var(--spacing-xl);border-top:1px solid rgba(255,255,255,0.1);">
+        <p style="color:rgba(255,255,255,0.4);font-size:var(--font-size-xs);">
+          🔒 256-Bit SSL-verschlüsselt &nbsp;|&nbsp; 🏛️ BaFin-reguliert &nbsp;|&nbsp; 🇩🇪 Server in Deutschland
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CÔTÉ DROIT : formulaire ── -->
+  <div class="login-right">
+    <div class="login-form-wrap">
+
+      <!-- Logo visible sur mobile uniquement -->
+      <div style="display:none;" class="show-mobile" style="margin-bottom:var(--spacing-2xl);text-align:center;">
+        <a href="index.html" class="logo" style="justify-content:center;margin-bottom:1.5rem;">
+          <div class="logo-icon">💰</div>
+          <div class="logo-text" style="color:var(--color-primary);">KreditProfi<span>Deutschland</span></div>
+        </a>
+      </div>
+
+      <h1 style="color:var(--color-primary);">Anmelden</h1>
+      <p class="subtitle">Geben Sie Ihre Zugangsdaten ein.</p>
+
+      <!-- Message statut -->
+      <div id="login-status" class="form-status" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="login-email">E-Mail-Adresse</label>
+          <input type="email" id="login-email" name="email" class="form-control"
+            placeholder="max@example.de" required autocomplete="email" autofocus>
+          <span class="form-error" id="err-login-email"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">
+            Passwort
+            <a href="#forgot" id="forgot-link" style="float:right;font-size:var(--font-size-xs);font-weight:500;color:var(--color-accent);">Passwort vergessen?</a>
+          </label>
+          <div style="position:relative;">
+            <input type="password" id="login-password" name="password" class="form-control"
+              placeholder="Ihr Passwort" required autocomplete="current-password" style="padding-right:48px;">
+            <button type="button" id="toggle-pwd"
+              style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:var(--color-gray-400);"
+              aria-label="Passwort anzeigen">👁</button>
+          </div>
+          <span class="form-error" id="err-login-password"></span>
+        </div>
+
+        <div style="margin-bottom:var(--spacing-xl);">
+          <label class="form-check" for="remember-me">
+            <input type="checkbox" id="remember-me" name="remember">
+            <div class="form-check-custom"></div>
+            <span class="form-check-label">Angemeldet bleiben</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn">
+          <span id="login-btn-label">🔐 Anmelden</span>
+        </button>
+
+      </form>
+
+      <p style="text-align:center;margin-top:var(--spacing-xl);font-size:var(--font-size-sm);color:var(--color-gray-500);">
+        Noch kein Konto?
+        <a href="beantragen.html" style="font-weight:700;color:var(--color-accent);">Jetzt beantragen →</a>
+      </p>
+
+      <div style="margin-top:var(--spacing-3xl);padding-top:var(--spacing-xl);border-top:1px solid var(--color-gray-200);text-align:center;">
+        <a href="admin.html" style="font-size:var(--font-size-xs);color:var(--color-gray-400);">Admin-Bereich →</a>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /login-page -->
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // Rediriger si déjà connecté
+    if (window.KP?.isLoggedIn()) {
+      window.location.href = 'mein-konto.html';
+      return;
+    }
+
+    // Toggle visibilité mot de passe
+    document.getElementById('toggle-pwd')?.addEventListener('click', () => {
+      const input = document.getElementById('login-password');
+      const btn   = document.getElementById('toggle-pwd');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁';
+      }
+    });
+
+    // Soumission du formulaire de connexion
+    document.getElementById('login-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email    = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const status   = document.getElementById('login-status');
+      const btn      = document.getElementById('login-btn');
+      const btnLabel = document.getElementById('login-btn-label');
+
+      // Validation basique
+      let valid = true;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-login-email').textContent = 'Bitte geben Sie eine gültige E-Mail ein.';
+        valid = false;
+      }
+      if (!password) {
+        document.getElementById('err-login-password').textContent = 'Bitte geben Sie Ihr Passwort ein.';
+        valid = false;
+      }
+      if (!valid) return;
+
+      btn.disabled = true;
+      btnLabel.textContent = 'Anmeldung läuft...';
+
+      try {
+        const apiBase = window.KP?.API_BASE_URL || 'http://localhost:5000/api';
+        const res = await fetch(`${apiBase}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.token) {
+          localStorage.setItem(window.KP?.JWT_KEY || 'kreditprofi_token', data.token);
+          localStorage.setItem(window.KP?.USER_KEY || 'kreditprofi_user', JSON.stringify(data.user));
+          // Redirection selon le rôle
+          window.location.href = data.user?.role === 'admin' ? 'admin.html' : 'mein-konto.html';
+        } else {
+          throw new Error(data.message || 'Ungültige Zugangsdaten.');
+        }
+      } catch (err) {
+        status.className = 'form-status error';
+        status.innerHTML = `❌ ${err.message || 'Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.'}`;
+      } finally {
+        btn.disabled = false;
+        btnLabel.textContent = '🔐 Anmelden';
+      }
+    });
+
+  });
+</script>
+</body>
+</html>
