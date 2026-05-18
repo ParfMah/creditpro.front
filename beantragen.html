@@ -223,10 +223,35 @@
     }
 
     /* Responsive */
-    
-    
+    @media (max-width: 768px) {
+      .loan-type-grid { grid-template-columns: repeat(3, 1fr); }
+      .step1-summary-grid { grid-template-columns: 1fr 1fr; }
+      .wizard-progress .wizard-step-label { display: none; }
+      .wizard-card-header { padding: var(--spacing-xl); }
+      .wizard-card-body   { padding: var(--spacing-xl); }
+      .wizard-nav         { padding: var(--spacing-lg) var(--spacing-xl); }
+      .loan-type-option .opt-label { font-size: 11px; }
+    }
+    @media (max-width: 480px) {
+      .loan-type-grid { grid-template-columns: repeat(2, 1fr); }
+      .wizard-card-body { padding: var(--spacing-lg); }
+      .wizard-card-header { padding: var(--spacing-lg); }
+      .wizard-nav { flex-direction: column; padding: var(--spacing-md) var(--spacing-lg); }
+      .wizard-nav .btn { width: 100%; }
+      .step1-summary-grid { grid-template-columns: 1fr; }
+      .confirm-summary-grid { grid-template-columns: 1fr !important; }
+      .dossier-number { padding: var(--spacing-lg); }
+      .dossier-number .number { font-size: var(--font-size-2xl); }
+      .confirmation-wrap { padding: var(--spacing-2xl) var(--spacing-lg); }
+      .loan-type-option { padding: 12px 8px; }
+      .loan-type-option .opt-icon { font-size: 1.5rem; }
+      .loan-type-option .opt-label { font-size: 10px; }
+    }
+    @media (max-width: 375px) {
+      .loan-type-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .wizard-wrap { margin: 0; }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 <body>
 
@@ -649,7 +674,7 @@
               <div style="font-size:var(--font-size-xs);font-weight:700;color:var(--color-gray-500);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:var(--spacing-md);">
                 📋 Zusammenfassung Ihres Antrags
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-sm);font-size:var(--font-size-sm);">
+              <div class="confirm-summary-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-sm);font-size:var(--font-size-sm);">
                 <div><span style="color:var(--color-gray-500);">Kreditart:</span> <strong id="sum-type-final">—</strong></div>
                 <div><span style="color:var(--color-gray-500);">Betrag:</span> <strong id="sum-amount-final">—</strong></div>
                 <div><span style="color:var(--color-gray-500);">Laufzeit:</span> <strong id="sum-months-final">—</strong></div>

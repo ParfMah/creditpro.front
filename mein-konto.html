@@ -314,9 +314,30 @@
     }
 
     /* Responsive */
-    
+    @media (max-width: 1024px) {
+      .client-inner { grid-template-columns: 1fr; }
+      .client-side   { display: none; }
+      .client-main   { padding: var(--spacing-lg); padding-bottom: calc(var(--spacing-lg) + 64px); }
+    }
+
+    @media (max-width: 768px) {
+      .client-main { padding: var(--spacing-md); padding-bottom: calc(var(--spacing-md) + 64px); }
+      .dossier-status-card { padding: var(--spacing-lg); }
+      .profile-section { padding: var(--spacing-lg); }
+      .doc-upload-zone { padding: var(--spacing-lg); }
+      .status-timeline { padding: 0 var(--spacing-sm); }
+      .status-step-label { font-size: 10px; max-width: 55px; }
+    }
+
+    @media (max-width: 480px) {
+      .client-main { padding: var(--spacing-sm); padding-bottom: calc(var(--spacing-sm) + 64px); }
+      .dossier-status-card { border-left-width: 4px; }
+      .status-timeline-wrap { overflow-x: auto; scrollbar-width: none; }
+      .status-timeline-wrap::-webkit-scrollbar { display: none; }
+      .status-timeline { min-width: 340px; }
+      .doc-list-item { flex-wrap: wrap; gap: var(--spacing-sm); }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 
 <body>
@@ -422,7 +443,7 @@
         </div>
 
         <!-- Cartes de résumé -->
-        <div class="client-stats-grid">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-lg);margin-bottom:var(--spacing-xl);">
 
           <div class="admin-stat-card stat-blue">
             <div class="admin-stat-icon">📋</div>
@@ -690,28 +711,57 @@
   </div><!-- /client-inner -->
 </div><!-- /client-page -->
 
-
-<!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
-
-<!-- ══ NAVIGATION MOBILE CLIENT (visible < 1024px) ══════════ -->
-<nav class="client-mobile-nav" role="navigation" aria-label="Mobile Konto-Navigation">
-  <button class="client-mobile-nav-btn active" onclick="ClientUI.showPanel('dashboard'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
-    <span class="nav-icon">📊</span>Übersicht
+<!-- ══ MOBILE BOTTOM NAVIGATION (client) ══════════════════════ -->
+<nav class="client-mobile-nav" role="navigation" aria-label="Konto-Navigation Mobile">
+  <button class="client-mobile-nav-item active" data-panel="dashboard" onclick="MobileClientNav.go('dashboard', this)">
+    <span class="cnav-icon">📊</span>
+    <span>Übersicht</span>
   </button>
-  <button class="client-mobile-nav-btn" onclick="ClientUI.showPanel('dossier'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
-    <span class="nav-icon">📋</span>Antrag
+  <button class="client-mobile-nav-item" data-panel="dossier" onclick="MobileClientNav.go('dossier', this)">
+    <span class="cnav-icon">📋</span>
+    <span>Antrag</span>
   </button>
-  <button class="client-mobile-nav-btn" onclick="ClientUI.showPanel('documents'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
-    <span class="nav-icon">📎</span>Dokumente
+  <button class="client-mobile-nav-item" data-panel="documents" onclick="MobileClientNav.go('documents', this)">
+    <span class="cnav-icon">📎</span>
+    <span>Dokumente</span>
   </button>
-  <button class="client-mobile-nav-btn" onclick="ClientUI.showPanel('profile'); document.querySelectorAll('.client-mobile-nav-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
-    <span class="nav-icon">👤</span>Profil
+  <button class="client-mobile-nav-item" data-panel="profile" onclick="MobileClientNav.go('profile', this)">
+    <span class="cnav-icon">👤</span>
+    <span>Profil</span>
   </button>
-  <button class="client-mobile-nav-btn" onclick="window.KP?.logout()">
-    <span class="nav-icon">🚪</span>Abmelden
+  <button class="client-mobile-nav-item" data-panel="notifications" onclick="MobileClientNav.go('notifications', this)">
+    <span class="cnav-icon">🔔</span>
+    <span>Infos</span>
   </button>
 </nav>
 
+<script>
+const MobileClientNav = {
+  go(panelId, btn) {
+    // Sync avec la navigation desktop existante
+    const desktopLink = document.querySelector(`.client-nav-link[data-panel="${panelId}"]`);
+    if (desktopLink) desktopLink.click();
+    // Mettre à jour l'état actif de la nav mobile
+    document.querySelectorAll('.client-mobile-nav-item').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    // Scroll vers le haut du contenu
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+};
+
+// Synchroniser la nav mobile quand on clique sur un lien desktop
+document.querySelectorAll('.client-nav-link[data-panel]').forEach(link => {
+  link.addEventListener('click', () => {
+    const panelId = link.dataset.panel;
+    document.querySelectorAll('.client-mobile-nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.panel === panelId);
+    });
+  });
+});
+</script>
+
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════ -->
 <script src="assets/js/config.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/animations.js"></script>

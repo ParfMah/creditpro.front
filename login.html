@@ -102,12 +102,30 @@
     }
 
     @media (max-width: 768px) {
-      .login-page { grid-template-columns: 1fr; }
+      .login-page  { grid-template-columns: 1fr; }
       .login-left  { display: none; }
       .login-right { padding: var(--spacing-2xl) var(--spacing-xl); min-height: 100vh; }
+      .login-card  { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .login-right { padding: var(--spacing-xl) var(--spacing-lg); }
+      .login-card  { padding: var(--spacing-xl); }
+      .login-header h1 { font-size: var(--font-size-2xl); }
+      .login-tabs  { margin-bottom: var(--spacing-lg); }
+      .login-tab   { padding: 10px var(--spacing-md); font-size: var(--font-size-sm); }
+      .login-form-actions { flex-direction: column; gap: var(--spacing-sm); align-items: flex-start; }
+      .login-submit { width: 100%; }
+      .divider-or   { margin: var(--spacing-lg) 0; }
+      .social-login { flex-direction: column; }
+      .social-btn   { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 375px) {
+      .login-right { padding: var(--spacing-lg) var(--spacing-md); }
+      .login-header h1 { font-size: var(--font-size-xl); }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 <body>
 

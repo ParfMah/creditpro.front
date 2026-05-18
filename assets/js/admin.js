@@ -78,13 +78,25 @@ function initNavigation() {
 
       // Fermer le sidebar sur mobile
       document.getElementById('adm-sidebar').classList.remove('open');
+      const ov = document.getElementById('adm-overlay');
+      if (ov) ov.classList.remove('visible');
     });
   });
 
-  // Toggle sidebar mobile
+  // Toggle sidebar mobile + overlay
   document.getElementById('adm-toggle')?.addEventListener('click', () => {
-    document.getElementById('adm-sidebar').classList.toggle('open');
+    const sidebar = document.getElementById('adm-sidebar');
+    const overlay = document.getElementById('adm-overlay');
+    sidebar.classList.toggle('open');
+    if (overlay) overlay.classList.toggle('visible');
   });
+}
+
+function closeSidebar() {
+  const sidebar = document.getElementById('adm-sidebar');
+  const overlay = document.getElementById('adm-overlay');
+  if (sidebar) sidebar.classList.remove('open');
+  if (overlay) overlay.classList.remove('visible');
 }
 
 // ── DASHBOARD ──────────────────────────────────────────────────

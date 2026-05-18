@@ -290,11 +290,50 @@
     .decomp-dot-gold { width: 10px; height: 10px; border-radius: 50%; background: var(--color-secondary); }
 
     /* Responsive */
-    
+    @media (max-width: 1024px) {
+      .simulator-layout { grid-template-columns: 1fr; }
+      .simulator-results { position: static; }
+    }
 
-    
+    @media (max-width: 768px) {
+      .simulator-controls { padding: var(--spacing-lg); }
+      .simulator-results  { padding: var(--spacing-lg); }
+      .loan-type-selector { flex-wrap: wrap; }
+      .slider-label-row   { flex-wrap: wrap; gap: var(--spacing-sm); }
+      .chart-container    { padding: var(--spacing-lg); overflow-x: hidden; }
+      .chart-container canvas { max-width: 100%; }
+      /* CTA grid : 1 colonne sur tablette */
+      .cta-cards-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .loan-type-selector { gap: 6px; }
+      .loan-type-btn { min-width: 76px; padding: 12px 8px; flex: 1; }
+      .loan-type-btn .type-icon { font-size: 1.4rem; }
+      .results-mini-grid { grid-template-columns: 1fr; }
+      .result-value { font-size: 1.5rem !important; }
+      .result-card.highlight .result-value { font-size: 1.9rem !important; }
+      .slider-value-display { min-width: 90px !important; font-size: var(--font-size-base) !important; }
+    }
+
+    @media (max-width: 375px) {
+      .loan-type-btn { min-width: 60px; padding: 10px 6px; }
+      .loan-type-btn .type-label { font-size: 9px; }
+    }
+
+    /* CTA grid : 3 colonnes sur desktop par défaut */
+    .cta-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-xl);
+      text-align: center;
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 
 <body>
@@ -600,7 +639,7 @@
         📋 Zusammenfassung
       </h3>
 
-      <div class="table-wrapper">
+      <div class="table-wrapper amort-table-wrap">
         <table id="summary-table" aria-label="Kreditzusammenfassung">
           <thead>
             <tr>
@@ -662,7 +701,7 @@
 <!-- ══ CTA FOOTER ════════════════════════════════════════════ -->
 <section style="background:var(--color-bg-light);padding:var(--spacing-3xl) 0;" aria-label="Weitere Optionen">
   <div class="container">
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-xl);text-align:center;" class="animate-on-scroll fade-up">
+    <div class="cta-cards-grid animate-on-scroll fade-up">
       <div style="background:white;padding:var(--spacing-xl);border-radius:var(--border-radius-xl);box-shadow:var(--shadow-sm);">
         <div style="font-size:2rem;margin-bottom:var(--spacing-md);">📋</div>
         <h4 style="color:var(--color-primary);margin-bottom:var(--spacing-sm);">Details ansehen</h4>

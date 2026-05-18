@@ -179,6 +179,8 @@ input, select, textarea {
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
+  /* Empêche le container lui-même de déborder */
+  box-sizing: border-box;
 }
 
 .container-sm { max-width: 800px; }

@@ -6,11 +6,11 @@
 'use strict';
 
 // URL de base de l'API backend
-// En développement local, pointer vers le serveur Express
-// En production, remplacer par l'URL Render déployée
+// En local : serveur Express sur port 5000
+// En production : même domaine Render (API + frontend sur le même service)
 const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:5000/api'
-  : 'https://kreditprofi-backend.onrender.com/api'; // À adapter après déploiement
+  : `${window.location.origin}/api`;
 
 // Clé utilisée pour stocker le token JWT dans localStorage
 const JWT_KEY = 'kreditprofi_token';

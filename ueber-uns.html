@@ -67,33 +67,42 @@
     }
 
     /* Timeline */
+    /* ── TIMELINE ─────────────────────────────────────── */
+
     .timeline {
-      position: relative;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: linear-gradient(to bottom, var(--color-secondary), var(--color-accent));
-      border-radius: 3px;
-    }
-
-    .timeline-entry {
       display: grid;
-      grid-template-columns: 1fr 60px 1fr;
-      gap: 0;
-      margin-bottom: var(--spacing-3xl);
-      align-items: center;
+      grid-template-columns: 1fr 1fr;   /* 2 colonnes × 3 lignes */
+      gap: var(--spacing-2xl) var(--spacing-2xl);
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
     }
 
+    /* Ligne centrale supprimée en mode 2-colonnes */
+    .timeline::before { display: none; }
+
+    /* Chaque entrée devient une carte flex centrée */
+    .timeline-entry {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Le dot passe toujours en premier visuellement */
+    .timeline-dot-wrap {
+      order: -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-lg);
+      z-index: 1;
+    }
+
+    /* La carte de contenu prend toute la largeur */
     .timeline-content {
+      width: 100%;
+      order: 0;
       background: var(--color-white);
       border-radius: var(--border-radius-xl);
       padding: var(--spacing-xl);
@@ -106,20 +115,17 @@
       box-shadow: var(--shadow-lg);
     }
 
-    .timeline-entry:nth-child(even) .timeline-content:first-child { order: 3; }
-    .timeline-entry:nth-child(even) .timeline-dot-wrap             { order: 2; }
-    .timeline-entry:nth-child(even) .timeline-empty                { order: 1; }
+    /* La div vide est masquée — inutile en 2-colonnes */
+    .timeline-empty { display: none !important; }
 
-    .timeline-dot-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1;
-    }
+    /* Annuler les overrides d'ordre pour les entrées paires */
+    .timeline-entry:nth-child(even) .timeline-content:first-child { order: 0; }
+    .timeline-entry:nth-child(even) .timeline-dot-wrap             { order: -1; }
+    .timeline-entry:nth-child(even) .timeline-empty                { display: none !important; }
 
     .timeline-dot {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--color-accent), var(--color-secondary-dark));
       display: flex;
@@ -154,6 +160,7 @@
       color: var(--color-gray-600);
       line-height: 1.7;
       margin: 0;
+      text-align: left;
     }
 
     /* Mission / Vision / Valeurs */
@@ -377,13 +384,110 @@
     }
 
     /* Responsive */
-    
+    @media (max-width: 1024px) {
+      .team-grid   { grid-template-columns: repeat(2, 1fr); }
+      .mvv-grid    { grid-template-columns: 1fr; }
+    }
 
-    
+    @media (max-width: 768px) {
+      .about-intro-grid { grid-template-columns: 1fr; }
+      .about-intro-image {
+        overflow: visible;
+        margin-bottom: 3rem;
+      }
+      .about-intro-image .floating-badge {
+        right: var(--spacing-md);
+        bottom: -2.5rem;
+        left: auto;
+      }
+      .mvv-grid     { grid-template-columns: 1fr; }
+      .team-grid    { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid    { grid-template-columns: 1fr; }
+      .values-grid  { grid-template-columns: 1fr; }
+      .value-item   { padding: var(--spacing-xl); }
+      .value-icon   { width: 80px; height: 80px; font-size: 2.5rem; }
 
-    
+      /* Timeline mobile : 1 colonne, dot à gauche, ligne verticale */
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+        padding-left: 52px;
+        position: relative;
+      }
+
+      /* Ligne verticale à gauche */
+      .timeline::before {
+        display: block;
+        content: '';
+        position: absolute;
+        left: 24px;
+        top: 28px;
+        bottom: 28px;
+        width: 3px;
+        background: linear-gradient(to bottom, var(--color-secondary), var(--color-accent));
+        border-radius: 3px;
+        transform: none;
+      }
+
+      /* Chaque entrée : contenu à droite, dot absolument à gauche */
+      .timeline-entry {
+        position: relative;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      /* Dot : positionné à l'extérieur, dans la gouttière gauche */
+      .timeline-dot-wrap {
+        position: absolute;
+        left: -44px;
+        top: 0;
+        order: 0;
+        margin: 0;
+      }
+
+      .timeline-dot { width: 44px; height: 44px; font-size: 11px; }
+
+      /* Contenu : pleine largeur */
+      .timeline-content {
+        width: 100%;
+        order: 0;
+        padding: var(--spacing-lg);
+      }
+
+      .timeline-desc { text-align: left; }
+
+      /* Annuler les overrides d'ordre — tout doit rester en order naturel */
+      .timeline-entry:nth-child(odd)  .timeline-dot-wrap { order: 0; }
+      .timeline-entry:nth-child(even) .timeline-dot-wrap { order: 0; }
+      .timeline-entry:nth-child(odd)  .timeline-content  { order: 0; }
+      .timeline-entry:nth-child(even) .timeline-content  { order: 0; }
+
+      .cert-card { padding: var(--spacing-xl); }
+      .team-card img { height: 220px; }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .timeline { padding-left: 46px; }
+      .timeline::before { left: 20px; }
+      .timeline-dot-wrap { left: -38px; }
+      .timeline-dot { width: 38px; height: 38px; font-size: 10px; }
+      .timeline-content { padding: var(--spacing-md); }
+      .mvv-card-header { padding: var(--spacing-lg); }
+      .mvv-card-body { padding: var(--spacing-lg); }
+      .about-intro-image img { height: 300px; }
+    }
+
+    @media (max-width: 375px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .about-intro-image .floating-badge {
+        right: 0;
+        left: 0;
+        margin: 0 auto;
+        width: fit-content;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 
 <body>
@@ -559,18 +663,18 @@
 
     <div class="timeline">
 
-      <div class="timeline-entry animate-on-scroll fade-left">
+      <!-- 2010 -->
+      <div class="timeline-entry animate-on-scroll fade-up delay-1">
+        <div class="timeline-dot-wrap"><div class="timeline-dot">2010</div></div>
         <div class="timeline-content">
           <div class="timeline-year">2010</div>
           <div class="timeline-title">🚀 Gründung in Berlin</div>
           <p class="timeline-desc">KreditProfi Deutschland wird von Dr. Klaus Müller und seiner Mitgründerin Anna Weber in Berlin gegründet. Mit 5 Mitarbeitern und einer klaren Vision startet das Unternehmen als Online-Kreditvermittler.</p>
         </div>
-        <div class="timeline-dot-wrap"><div class="timeline-dot">2010</div></div>
-        <div class="timeline-empty"></div>
       </div>
 
-      <div class="timeline-entry animate-on-scroll fade-right">
-        <div class="timeline-empty"></div>
+      <!-- 2012 -->
+      <div class="timeline-entry animate-on-scroll fade-up delay-2">
         <div class="timeline-dot-wrap"><div class="timeline-dot">2012</div></div>
         <div class="timeline-content">
           <div class="timeline-year">2012</div>
@@ -579,18 +683,18 @@
         </div>
       </div>
 
-      <div class="timeline-entry animate-on-scroll fade-left">
+      <!-- 2015 -->
+      <div class="timeline-entry animate-on-scroll fade-up delay-1">
+        <div class="timeline-dot-wrap"><div class="timeline-dot">2015</div></div>
         <div class="timeline-content">
           <div class="timeline-year">2015</div>
           <div class="timeline-title">📱 Launch der mobilen Plattform</div>
           <p class="timeline-desc">Start der mobilen App für iOS und Android. Das Team wächst auf 40 Mitarbeiter. Erweiterung des Produktportfolios um Immobilien- und Autokredite. 10.000 Kunden-Meilenstein.</p>
         </div>
-        <div class="timeline-dot-wrap"><div class="timeline-dot">2015</div></div>
-        <div class="timeline-empty"></div>
       </div>
 
-      <div class="timeline-entry animate-on-scroll fade-right">
-        <div class="timeline-empty"></div>
+      <!-- 2018 -->
+      <div class="timeline-entry animate-on-scroll fade-up delay-2">
         <div class="timeline-dot-wrap"><div class="timeline-dot">2018</div></div>
         <div class="timeline-content">
           <div class="timeline-year">2018</div>
@@ -599,18 +703,18 @@
         </div>
       </div>
 
-      <div class="timeline-entry animate-on-scroll fade-left">
+      <!-- 2021 -->
+      <div class="timeline-entry animate-on-scroll fade-up delay-1">
+        <div class="timeline-dot-wrap"><div class="timeline-dot">2021</div></div>
         <div class="timeline-content">
           <div class="timeline-year">2021</div>
           <div class="timeline-title">🤖 KI-gestützte Kreditprüfung</div>
           <p class="timeline-desc">Einführung unseres proprietären KI-Scoring-Systems für schnellere und fairere Kreditentscheidungen. Bearbeitungszeit auf unter 24 Stunden reduziert. 1 Milliarde Euro ausgezahlte Kredite erreicht.</p>
         </div>
-        <div class="timeline-dot-wrap"><div class="timeline-dot">2021</div></div>
-        <div class="timeline-empty"></div>
       </div>
 
-      <div class="timeline-entry animate-on-scroll fade-right">
-        <div class="timeline-empty"></div>
+      <!-- 2025 -->
+      <div class="timeline-entry animate-on-scroll fade-up delay-2">
         <div class="timeline-dot-wrap"><div class="timeline-dot">2025</div></div>
         <div class="timeline-content">
           <div class="timeline-year">2025</div>

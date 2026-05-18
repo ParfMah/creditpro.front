@@ -300,16 +300,44 @@
       justify-content: center;
     }
 
-    
+    @media (max-width: 1024px) {
+      .adm-sidebar    { transform: translateX(-100%); }
+      .adm-sidebar.open { transform: translateX(0); }
+      .adm-main       { margin-left: 0; }
+      .adm-toggle-btn { display: flex; }
+      .adm-topbar     { padding-left: 60px; padding-right: var(--spacing-lg); }
+      .stats-row      { grid-template-columns: repeat(2, 1fr); }
+    }
 
-    
+    @media (max-width: 768px) {
+      .adm-content    { padding: var(--spacing-lg); }
+      .adm-card-title { flex-direction: column; align-items: flex-start; gap: var(--spacing-sm); }
+      .adm-table th, .adm-table td { padding: 10px 12px; }
+      .adm-page-title { font-size: var(--font-size-base); }
+      .adm-topbar     { padding-left: 56px; padding-right: var(--spacing-md); }
+    }
+
+    @media (max-width: 600px) {
+      .stats-row      { grid-template-columns: 1fr; }
+      .detail-grid    { grid-template-columns: 1fr; }
+      .adm-content    { padding: var(--spacing-md); }
+      .adm-filters    { flex-direction: column; }
+      .adm-search     { min-width: unset; width: 100%; }
+      .adm-filter-select { width: 100%; }
+      .cms-section-header { padding: var(--spacing-md) var(--spacing-lg); font-size: var(--font-size-sm); }
+    }
+
+    @media (max-width: 375px) {
+      .adm-toggle-btn { width: 36px; height: 36px; font-size: 16px; top: 10px; left: 10px; }
+      .adm-topbar     { padding-left: 52px; }
+    }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 <body>
 
 <!-- Bouton toggle mobile -->
 <button class="adm-toggle-btn" id="adm-toggle" aria-label="Menü öffnen">☰</button>
+<div class="adm-sidebar-overlay" id="adm-overlay" onclick="closeSidebar()"></div>
 
 <div class="admin-wrap">
 
@@ -402,7 +430,7 @@
           </div>
         </div>
 
-        <div class="adm-inline-grid-3">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--spacing-lg);margin-bottom:var(--spacing-2xl);">
           <div class="admin-stat-card stat-blue">
             <div class="admin-stat-icon">👥</div>
             <div><div class="admin-stat-label">Neue Kunden (7 Tage)</div><div class="admin-stat-value" id="stat-new-clients">—</div></div>
@@ -418,7 +446,7 @@
         </div>
 
         <!-- Graphiques -->
-        <div class="adm-inline-grid-2-1">
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:var(--spacing-xl);">
 
           <!-- Évolution mensuelle -->
           <div class="adm-card">
@@ -601,7 +629,7 @@
             <span id="cms-rates-arrow">▼</span>
           </div>
           <div class="cms-section-body">
-            <div class="adm-inline-grid-2" id="cms-rates-grid">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-lg);" id="cms-rates-grid">
               <!-- Généré dynamiquement -->
             </div>
             <button class="btn btn-primary btn-sm" style="margin-top:var(--spacing-lg);" onclick="AdminCMS.save('loan_rates')">💾 Zinssätze speichern</button>
@@ -663,7 +691,7 @@
 
         <h2 style="font-size:1.3rem;color:var(--color-primary);margin-bottom:var(--spacing-xl);">⚙️ Systemeinstellungen</h2>
 
-        <div class="adm-inline-grid-2">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-xl);">
 
           <!-- Mot de passe admin -->
           <div class="adm-card">
@@ -737,7 +765,7 @@
 
 <!-- ══ MODAL DOSSIER DÉTAIL ═════════════════════════════════ -->
 <div id="dossier-modal" class="modal-backdrop" style="display:none;">
-  <div class="modal" style="max-width:700px;">
+  <div class="modal" style="max-width:min(700px, 100%);">
     <div class="modal-header">
       <h3 id="modal-dossier-title" style="margin:0;font-size:1.1rem;">Antragsdetails</h3>
       <button onclick="document.getElementById('dossier-modal').style.display='none'"
@@ -751,7 +779,7 @@
         <option value="approved">Genehmigt</option>
         <option value="refused">Abgelehnt</option>
       </select>
-      <input type="text" id="modal-admin-note" class="adm-search" placeholder="Interne Notiz (optional)" style="flex:1;min-width:160px;">
+      <input type="text" id="modal-admin-note" class="adm-search" placeholder="Interne Notiz (optional)" style="flex:1;min-width:120px;max-width:100%;">
       <button class="btn btn-primary btn-sm" id="btn-update-status">✅ Status aktualisieren</button>
       <button class="btn btn-outline btn-sm" onclick="document.getElementById('dossier-modal').style.display='none'">Schließen</button>
     </div>
@@ -761,7 +789,7 @@
 
 <!-- ══ MODAL CLIENT DÉTAIL ══════════════════════════════════ -->
 <div id="client-modal" class="modal-backdrop" style="display:none;">
-  <div class="modal" style="max-width:600px;">
+  <div class="modal" style="max-width:min(600px, 100%);">
     <div class="modal-header">
       <h3 id="modal-client-title" style="margin:0;font-size:1.1rem;">Kundendetails</h3>
       <button onclick="document.getElementById('client-modal').style.display='none'"

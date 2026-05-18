@@ -161,10 +161,11 @@
     /* Zone de statistiques rapides dans le hero */
     .hero-quick-stats {
       display: flex;
-      gap: var(--spacing-3xl);
+      gap: var(--spacing-2xl);
       flex-wrap: wrap;
       padding-top: var(--spacing-xl);
       border-top: 1px solid rgba(255,255,255,0.1);
+      justify-content: flex-start;
     }
 
     .hero-quick-stat .value {
@@ -377,21 +378,35 @@
       color: var(--color-primary);
     }
 
-    /* Responsive : réduction de grilles sur tablette/mobile */
-    
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .loans-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 768px) {
       .stats-grid  { grid-template-columns: repeat(2, 1fr); }
       .stat-item   { border-right: none; border-bottom: 1px solid var(--color-gray-200); }
       .stat-item:last-child { border-bottom: none; }
+      .stat-item .stat-number { font-size: 2.2rem; }
       .loans-grid  { grid-template-columns: repeat(2, 1fr); }
       .advantages-grid { grid-template-columns: 1fr; }
       .hero-quick-stats { gap: var(--spacing-xl); }
+      .partner-logo-svg { font-size: 0.95rem; padding: 8px 14px; }
+      .cta-section::before { width: 300px; height: 300px; }
     }
-    
+    @media (max-width: 480px) {
+      .loans-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item  { padding: var(--spacing-md); }
+      .stat-item .stat-number { font-size: 2rem; }
+      .stat-item .stat-icon   { font-size: 1.8rem; }
+      .advantages-grid .advantage-item { flex-direction: column; }
+      .advantage-icon-wrap { align-self: flex-start; }
+    }
+    @media (max-width: 375px) {
+      .loans-grid { grid-template-columns: 1fr; }
+      .hero-quick-stats { grid-template-columns: 1fr 1fr; }
     }
   </style>
-  <link rel="stylesheet" href="assets/css/mobile-fixes.css">
 </head>
 
 <body>
@@ -786,13 +801,13 @@
 
     <!-- Note moyenne globale -->
     <div style="text-align:center;margin-top:var(--spacing-3xl);" class="animate-on-scroll fade-up">
-      <div style="display:inline-flex;align-items:center;gap:1rem;background:white;padding:1.25rem 2rem;border-radius:var(--border-radius-xl);box-shadow:var(--shadow-md);">
+      <div class="rating-widget" style="display:inline-flex;align-items:center;gap:1rem;background:white;padding:1.25rem 2rem;border-radius:var(--border-radius-xl);box-shadow:var(--shadow-md);flex-wrap:wrap;justify-content:center;">
         <div style="font-size:2.5rem;font-weight:900;color:var(--color-primary);font-family:var(--font-heading);">4,9</div>
         <div>
           <div class="stars" style="font-size:22px;">★★★★★</div>
           <div style="font-size:0.8rem;color:var(--color-gray-500);margin-top:2px;">Basierend auf 4.800+ Bewertungen</div>
         </div>
-        <div style="width:1px;height:40px;background:var(--color-gray-200);margin:0 0.5rem;"></div>
+        <div class="rating-divider" style="width:1px;height:40px;background:var(--color-gray-200);margin:0 0.5rem;"></div>
         <div style="font-size:0.8rem;color:var(--color-gray-600);">
           <strong>Trustpilot</strong><br>Exzellent
         </div>
